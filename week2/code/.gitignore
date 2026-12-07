@@ -1,0 +1,8 @@
+# catkin build artifacts
+build/
+devel/
+logs/
+
+# python caches
+__pycache__/
+*.pyc
