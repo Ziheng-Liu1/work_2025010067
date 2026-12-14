@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<package format="2">
+  <name>beginner_tutorials</name>
+  <version>0.0.0</version>
+  <description>
+    Week2 的发布/订阅练习，加上 Week3 的 ROS 服务（AddTwoInts）与车体 TF 广播。
+  </description>
+  <maintainer email="ubuntu@todo.todo">ubuntu</maintainer>
+  <license>TODO</license>
+
+  <buildtool_depend>catkin</buildtool_depend>
+
+  <!-- Week3 任务 1：由 AddTwoInts.srv 生成 Python 可用的服务类型 -->
+  <build_depend>message_generation</build_depend>
+  <build_export_depend>message_runtime</build_export_depend>
+  <exec_depend>message_runtime</exec_depend>
+
+  <depend>roscpp</depend>
+  <depend>rospy</depend>
+  <depend>std_msgs</depend>
+  <depend>geometry_msgs</depend>
+  <!-- Week3 任务 2：发布动态/静态 TF -->
+  <depend>tf2_ros</depend>
+  <depend>tf2_msgs</depend>
+  <depend>turtlesim</depend>
+
+  <export>
+  </export>
+</package>

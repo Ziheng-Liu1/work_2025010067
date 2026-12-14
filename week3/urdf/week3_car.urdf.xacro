@@ -1,0 +1,151 @@
+<?xml version="1.0"?>
+<!--
+  Week3 任务 4：四轮小车车模（Xacro 描述，参考 DT-mini 的四轮布局自行设计）
+
+  结构：
+    base_footprint        地面投影（无质量，作为里程计基准）
+      └─ base_link        底盘 0.42 x 0.32 x 0.10
+           ├─ left_front_wheel_joint  → left_front_wheel
+           ├─ left_rear_wheel_joint   → left_rear_wheel
+           ├─ right_front_wheel_joint → right_front_wheel
+           └─ right_rear_wheel_joint  → right_rear_wheel
+
+  驱动：libgazebo_ros_skid_steer_drive.so（支持四个轮关节）
+        /cmd_vel 输入、/odom 输出、发布 odom → base_footprint 的 TF
+-->
+<robot name="week3_car" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <!-- ===== 尺寸与质量参数 ===== -->
+  <xacro:property name="chassis_length" value="0.42"/>
+  <xacro:property name="chassis_width"  value="0.32"/>
+  <xacro:property name="chassis_height" value="0.10"/>
+  <xacro:property name="chassis_mass"   value="5.0"/>
+
+  <xacro:property name="wheel_radius"   value="0.05"/>
+  <xacro:property name="wheel_width"    value="0.03"/>
+  <xacro:property name="wheel_mass"     value="0.5"/>
+
+  <xacro:property name="wheel_offset_x" value="0.14"/>   <!-- 前后轮距的一半 -->
+  <xacro:property name="wheel_offset_y" value="0.19"/>   <!-- 左右轮距的一半 -->
+  <xacro:property name="base_z"         value="0.10"/>   <!-- 底盘中心离地高度 -->
+
+  <!-- ===== 惯性矩公式 ===== -->
+  <xacro:macro name="box_inertia" params="m w d h">
+    <inertial>
+      <mass value="${m}"/>
+      <inertia ixx="${m/12*(d*d+h*h)}" ixy="0" ixz="0"
+               iyy="${m/12*(w*w+h*h)}" iyz="0"
+               izz="${m/12*(w*w+d*d)}"/>
+    </inertial>
+  </xacro:macro>
+
+  <xacro:macro name="cylinder_inertia" params="m r h">
+    <inertial>
+      <mass value="${m}"/>
+      <inertia ixx="${m/12*(3*r*r+h*h)}" ixy="0" ixz="0"
+               iyy="${m/12*(3*r*r+h*h)}" iyz="0"
+               izz="${m*r*r/2}"/>
+    </inertial>
+  </xacro:macro>
+
+  <!-- ===== 地面投影 ===== -->
+  <link name="base_footprint"/>
+
+  <joint name="base_footprint_joint" type="fixed">
+    <parent link="base_footprint"/>
+    <child  link="base_link"/>
+    <origin xyz="0 0 ${base_z}" rpy="0 0 0"/>
+  </joint>
+
+  <!-- ===== 底盘 ===== -->
+  <link name="base_link">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <box size="${chassis_length} ${chassis_width} ${chassis_height}"/>
+      </geometry>
+      <material name="blue">
+        <color rgba="0.15 0.35 0.85 1.0"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <box size="${chassis_length} ${chassis_width} ${chassis_height}"/>
+      </geometry>
+    </collision>
+    <xacro:box_inertia m="${chassis_mass}" w="${chassis_width}" d="${chassis_length}" h="${chassis_height}"/>
+  </link>
+
+  <!-- ===== 车轮宏：一个圆柱轮 + 一个连续关节 ===== -->
+  <xacro:macro name="wheel" params="name x y">
+    <link name="${name}">
+      <visual>
+        <origin xyz="0 0 0" rpy="${pi/2} 0 0"/>
+        <geometry>
+          <cylinder radius="${wheel_radius}" length="${wheel_width}"/>
+        </geometry>
+        <material name="dark">
+          <color rgba="0.12 0.12 0.12 1.0"/>
+        </material>
+      </visual>
+      <collision>
+        <origin xyz="0 0 0" rpy="${pi/2} 0 0"/>
+        <geometry>
+          <cylinder radius="${wheel_radius}" length="${wheel_width}"/>
+        </geometry>
+      </collision>
+      <xacro:cylinder_inertia m="${wheel_mass}" r="${wheel_radius}" h="${wheel_width}"/>
+    </link>
+
+    <joint name="${name}_joint" type="continuous">
+      <parent link="base_link"/>
+      <child  link="${name}"/>
+      <origin xyz="${x} ${y} ${-base_z + wheel_radius}" rpy="0 0 0"/>
+      <axis xyz="0 1 0"/>
+      <limit effort="20" velocity="20"/>
+      <dynamics damping="0.1" friction="0.0"/>
+    </joint>
+
+    <!-- 轮子摩擦力：给轮胎一点抓地力，否则原地打滑走不动 -->
+    <gazebo reference="${name}">
+      <mu1>1.0</mu1>
+      <mu2>1.0</mu2>
+      <kp>1000000.0</kp>
+      <kd>1.0</kd>
+      <material>Gazebo/Black</material>
+    </gazebo>
+  </xacro:macro>
+
+  <xacro:wheel name="left_front_wheel"  x="${ wheel_offset_x}" y="${ wheel_offset_y}"/>
+  <xacro:wheel name="left_rear_wheel"   x="${-wheel_offset_x}" y="${ wheel_offset_y}"/>
+  <xacro:wheel name="right_front_wheel" x="${ wheel_offset_x}" y="${-wheel_offset_y}"/>
+  <xacro:wheel name="right_rear_wheel"  x="${-wheel_offset_x}" y="${-wheel_offset_y}"/>
+
+  <gazebo reference="base_link">
+    <material>Gazebo/SkyBlue</material>
+  </gazebo>
+
+  <!-- ===== 四轮驱动插件（skid steer） ===== -->
+  <gazebo>
+    <plugin name="skid_steer_drive" filename="libgazebo_ros_skid_steer_drive.so">
+      <updateRate>50.0</updateRate>
+      <robotNamespace>/</robotNamespace>
+      <leftFrontJoint>left_front_wheel_joint</leftFrontJoint>
+      <rightFrontJoint>right_front_wheel_joint</rightFrontJoint>
+      <leftRearJoint>left_rear_wheel_joint</leftRearJoint>
+      <rightRearJoint>right_rear_wheel_joint</rightRearJoint>
+      <wheelSeparation>${2*wheel_offset_y}</wheelSeparation>
+      <wheelDiameter>${2*wheel_radius}</wheelDiameter>
+      <torque>20</torque>
+      <robotBaseFrame>base_footprint</robotBaseFrame>
+      <!-- 里程计输出 -->
+      <odometryTopic>odom</odometryTopic>
+      <odometryFrame>odom</odometryFrame>
+      <!-- 速度指令输入 -->
+      <commandTopic>cmd_vel</commandTopic>
+      <!-- 由插件发布 odom -> base_footprint -->
+      <broadcastTF>true</broadcastTF>
+    </plugin>
+  </gazebo>
+</robot>

@@ -1,0 +1,42 @@
+<?xml version="1.0"?>
+<!--
+  Week3 任务 4：加载 week3.world 并把四轮车生成到场景里。
+
+  用法：
+    roslaunch beginner_tutorials week3_gazebo.launch
+  等价的手工步骤：
+    gazebo worlds/week3.world          # world_name 重载场景
+    rosrun gazebo_ros spawn_model -urdf -param robot_description -model week3_car
+-->
+<launch>
+  <!-- 场景文件，默认用功能包里的 week3.world -->
+  <arg name="world_name" default="$(find beginner_tutorials)/worlds/week3.world"/>
+  <arg name="model_x" default="0.0"/>
+  <arg name="model_y" default="0.0"/>
+  <arg name="model_z" default="0.02"/>
+
+  <!-- 空世界启动器 + 用 world_name 换成我们保存的场景 -->
+  <include file="$(find gazebo_ros)/launch/empty_world.launch">
+    <arg name="world_name" value="$(arg world_name)"/>
+    <arg name="paused" value="false"/>
+    <arg name="use_sim_time" value="true"/>
+    <arg name="gui" value="true"/>
+    <arg name="headless" value="false"/>
+    <arg name="debug" value="false"/>
+  </include>
+
+  <!-- Xacro → URDF，放进参数服务器 -->
+  <param name="robot_description"
+         command="$(find xacro)/xacro $(find beginner_tutorials)/urdf/week3_car.urdf.xacro"/>
+
+  <!-- 发布 base_footprint → base_link 等固定关节（走 /tf_static） -->
+  <node pkg="robot_state_publisher" type="robot_state_publisher" name="robot_state_publisher">
+    <param name="publish_frequency" value="30.0"/>
+  </node>
+
+  <!-- 生成车模 -->
+  <node pkg="gazebo_ros" type="spawn_model" name="spawn_week3_car"
+        args="-urdf -param robot_description -model week3_car
+              -x $(arg model_x) -y $(arg model_y) -z $(arg model_z)"
+        output="screen"/>
+</launch>
