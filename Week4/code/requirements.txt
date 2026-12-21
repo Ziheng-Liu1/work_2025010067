@@ -1,0 +1,6 @@
+# Tested with Python 3.12.14 on Windows 11 (Week4 run, 2026-12-21).
+opencv-python-headless==4.11.0.86
+numpy==2.2.6
+rosbags==0.11.11
+matplotlib==3.11.2
+pillow==13.0.0

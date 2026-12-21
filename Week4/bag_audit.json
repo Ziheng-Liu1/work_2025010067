@@ -1,0 +1,52 @@
+{
+  "bag": {
+    "file_name": "project1_camera_loop.bag",
+    "size_bytes": 608548031,
+    "sha256": "800e211820b4312325470c9653a8589960d1f41782dc99062a236a093c36ea1f",
+    "expected_sha256": "800e211820b4312325470c9653a8589960d1f41782dc99062a236a093c36ea1f",
+    "identity_matches": true
+  },
+  "reader": {
+    "total_messages": 2497,
+    "start_time_ns": 1797413028251767852,
+    "end_time_ns": 1797413128900530418,
+    "duration_ns": 100648762566,
+    "start_utc": "2026-12-16T09:23:48.251768+00:00",
+    "end_utc": "2026-12-16T09:25:28.900530+00:00"
+  },
+  "topics": [
+    {
+      "topic": "/ascamera_hp60c_ln_1/rgb/camera_info",
+      "message_type": "sensor_msgs/msg/CameraInfo",
+      "connection_message_count": 1249
+    },
+    {
+      "topic": "/ascamera_hp60c_ln_1/rgb/image0",
+      "message_type": "sensor_msgs/msg/Image",
+      "connection_message_count": 1248
+    }
+  ],
+  "camera_info_count": 1249,
+  "image0_count": 1248,
+  "image0_order": "zero-based, in the order image0 messages are read from the bag",
+  "pairing_rule": "exact equality of header.stamp in nanoseconds",
+  "paired_image_count": 1248,
+  "image_without_calibration_count": 0,
+  "extra_camera_info_count": 1,
+  "extra_camera_info": [
+    {
+      "order": 1248,
+      "stamp_ns": 1797413128897752394,
+      "stamp_utc": "2026-12-16T09:25:28.897752+00:00",
+      "bag_time_ns": 1797413128900530417,
+      "position_relative_to_images": "after_last_image",
+      "handling": "logged and ignored; does not shift any frame index"
+    }
+  ],
+  "missing_camera_info_behavior": "raise CalibrationMissingError naming frame and stamp",
+  "calibration_fields_constant": true,
+  "last_image_info": {
+    "stamp_ns": 1797413128815114221,
+    "camera_info_order": 1247
+  }
+}

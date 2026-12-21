@@ -1,0 +1,69 @@
+{
+  "pair": "A-C",
+  "frame_a": 162,
+  "frame_b": 199,
+  "frame_gap": 37,
+  "image_a": "frames/000162.png",
+  "image_b": "frames/000199.png",
+  "candidate_rule": "for every A index i, nearest C by Hamming distance; ties -> smaller C index",
+  "retention_rule": "keep iff reverse nearest A of candidate j is exactly i",
+  "statistics": {
+    "candidate_count": 996,
+    "retained_count": 427,
+    "excluded_count": 569,
+    "retention_rate": 0.428714859437751,
+    "retention_percent": 42.8714859437751,
+    "forward_tie_rows": 65,
+    "reverse_tie_cols": 66,
+    "retained_hamming": {
+      "p00": 3.0,
+      "p05": 10.0,
+      "p10": 14.0,
+      "p25": 22.5,
+      "p50": 32.0,
+      "p75": 44.0,
+      "p90": 58.0,
+      "p95": 65.0,
+      "p99": 74.0,
+      "p100": 84.0,
+      "mean": 34.21545667447307,
+      "std": 16.468988527085255
+    },
+    "candidate_hamming": {
+      "p00": 3.0,
+      "p05": 12.0,
+      "p10": 19.0,
+      "p25": 30.0,
+      "p50": 49.0,
+      "p75": 65.0,
+      "p90": 74.0,
+      "p95": 77.0,
+      "p99": 84.0,
+      "p100": 98.0,
+      "mean": 47.25903614457831,
+      "std": 20.641984759561147
+    },
+    "retained_displacement_px": {
+      "p00": 0.0,
+      "p05": 0.0,
+      "p10": 1.4142135623730951,
+      "p25": 2.5054570436511856,
+      "p50": 14.24540600507095,
+      "p75": 48.870369960056045,
+      "p90": 78.32163839200494,
+      "p95": 196.51807239724482,
+      "p99": 518.465207155378,
+      "p100": 612.3947559094805,
+      "mean": 46.23121446676343,
+      "std": 96.94270673593634
+    },
+    "displacement_outliers": {
+      "zero_px": 28,
+      "greater_than_50_px": 101,
+      "greater_than_100_px": 39,
+      "greater_than_300_px": 18
+    }
+  },
+  "csv_path": "matches/match_pairs.csv",
+  "candidate_dump": "matches/ac_candidates.npz"
+}

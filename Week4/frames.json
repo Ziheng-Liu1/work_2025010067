@@ -1,0 +1,348 @@
+{
+  "manifest_version": 1,
+  "generated_at_asia_shanghai": "2026-12-21T09:47:03+08:00",
+  "project": "项目1 Week4｜从车载图像建立 ORB 特征对应",
+  "frame_numbering": {
+    "zero_based": true,
+    "rule": "index of image0 messages in bag-reading order; A=162, B=174, C=199",
+    "not_used_for_pairing": "header.stamp is the only Image/CameraInfo pairing key"
+  },
+  "bag": {
+    "file_name": "project1_camera_loop.bag",
+    "size_bytes": 608548031,
+    "sha256": "800e211820b4312325470c9653a8589960d1f41782dc99062a236a093c36ea1f",
+    "expected_sha256": "800e211820b4312325470c9653a8589960d1f41782dc99062a236a093c36ea1f"
+  },
+  "topics": [
+    {
+      "topic": "/ascamera_hp60c_ln_1/rgb/camera_info",
+      "message_type": "sensor_msgs/msg/CameraInfo",
+      "connection_message_count": 1249
+    },
+    {
+      "topic": "/ascamera_hp60c_ln_1/rgb/image0",
+      "message_type": "sensor_msgs/msg/Image",
+      "connection_message_count": 1248
+    }
+  ],
+  "pairing": {
+    "image0_count": 1248,
+    "camera_info_count": 1249,
+    "paired_image_count": 1248,
+    "image_without_calibration_count": 0,
+    "extra_camera_info_count": 1,
+    "extra_camera_info": [
+      {
+        "order": 1248,
+        "stamp_ns": 1797413128897752394,
+        "stamp_utc": "2026-12-16T09:25:28.897752+00:00",
+        "bag_time_ns": 1797413128900530417,
+        "position_relative_to_images": "after_last_image",
+        "handling": "logged and ignored; does not shift any frame index"
+      }
+    ],
+    "rule": "Match by exact nanosecond header.stamp. An image without a matching camera_info raises CalibrationMissingError. Extra camera_info messages are recorded and ignored, never used to renumber frames."
+  },
+  "frames": [
+    {
+      "label": "A",
+      "frame_index": 162,
+      "image_path": "frames/000162.png",
+      "timestamp_ns": 1797413041316726882,
+      "timestamp_utc": "2026-12-16T09:24:01.316727+00:00",
+      "timestamp_asia_shanghai": "2026-12-16T17:24:01.316727+08:00",
+      "bag_time_ns": 1797413041318812865,
+      "width": 640,
+      "height": 480,
+      "encoding": "bgr8",
+      "step": 1920,
+      "is_bigendian": 0,
+      "frame_id": "color0",
+      "K": [
+        [
+          573.6620483398438,
+          0.0,
+          326.9280090332031
+        ],
+        [
+          0.0,
+          573.2322998046875,
+          239.8734588623047
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "D": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "distortion_model": "plumb_bob",
+      "R": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "P": [
+        [
+          573.6620483398438,
+          0.0,
+          326.9280090332031,
+          0.0
+        ],
+        [
+          0.0,
+          573.2322998046875,
+          239.8734588623047,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ]
+      ],
+      "calibration_matched_by_stamp": true,
+      "calibration_message_order": 162,
+      "keypoint_count": 996,
+      "png_roundtrip_exact": true
+    },
+    {
+      "label": "B",
+      "frame_index": 174,
+      "image_path": "frames/000174.png",
+      "timestamp_ns": 1797413042288473581,
+      "timestamp_utc": "2026-12-16T09:24:02.288474+00:00",
+      "timestamp_asia_shanghai": "2026-12-16T17:24:02.288474+08:00",
+      "bag_time_ns": 1797413042290819640,
+      "width": 640,
+      "height": 480,
+      "encoding": "bgr8",
+      "step": 1920,
+      "is_bigendian": 0,
+      "frame_id": "color0",
+      "K": [
+        [
+          573.6620483398438,
+          0.0,
+          326.9280090332031
+        ],
+        [
+          0.0,
+          573.2322998046875,
+          239.8734588623047
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "D": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "distortion_model": "plumb_bob",
+      "R": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "P": [
+        [
+          573.6620483398438,
+          0.0,
+          326.9280090332031,
+          0.0
+        ],
+        [
+          0.0,
+          573.2322998046875,
+          239.8734588623047,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ]
+      ],
+      "calibration_matched_by_stamp": true,
+      "calibration_message_order": 174,
+      "keypoint_count": 984,
+      "png_roundtrip_exact": true
+    },
+    {
+      "label": "C",
+      "frame_index": 199,
+      "image_path": "frames/000199.png",
+      "timestamp_ns": 1797413044307722123,
+      "timestamp_utc": "2026-12-16T09:24:04.307722+00:00",
+      "timestamp_asia_shanghai": "2026-12-16T17:24:04.307722+08:00",
+      "bag_time_ns": 1797413044312255336,
+      "width": 640,
+      "height": 480,
+      "encoding": "bgr8",
+      "step": 1920,
+      "is_bigendian": 0,
+      "frame_id": "color0",
+      "K": [
+        [
+          573.6620483398438,
+          0.0,
+          326.9280090332031
+        ],
+        [
+          0.0,
+          573.2322998046875,
+          239.8734588623047
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "D": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "distortion_model": "plumb_bob",
+      "R": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "P": [
+        [
+          573.6620483398438,
+          0.0,
+          326.9280090332031,
+          0.0
+        ],
+        [
+          0.0,
+          573.2322998046875,
+          239.8734588623047,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ]
+      ],
+      "calibration_matched_by_stamp": true,
+      "calibration_message_order": 199,
+      "keypoint_count": 954,
+      "png_roundtrip_exact": true
+    }
+  ],
+  "features_npz": {
+    "path": "features/orb_features.npz",
+    "descriptor_dtype": "uint8",
+    "descriptor_shape_A": [
+      996,
+      32
+    ],
+    "descriptor_shape_B": [
+      984,
+      32
+    ],
+    "descriptor_shape_C": [
+      954,
+      32
+    ],
+    "key_layout": {
+      "xy_<label>": "N x 2 float32 pixel coordinates, u=column, v=row",
+      "descriptors_<label>": "N x 32 uint8 ORB descriptors, row N matches xy row N",
+      "sizes/angles/responses/octaves_<label>": "N underlying ORB KeyPoint fields",
+      "timestamp_ns_<label>": "header.stamp of that frame"
+    }
+  },
+  "orb": {
+    "call": "cv2.ORB_create(nfeatures=1000, WTA_K=2).detectAndCompute(gray, None)",
+    "parameters": {
+      "nfeatures": 1000,
+      "WTA_K": 2
+    },
+    "other_parameters": "OpenCV defaults (recorded below for this run)",
+    "defaults_recorded": {
+      "scaleFactor": 1.2,
+      "nlevels": 8,
+      "edgeThreshold": 31,
+      "firstLevel": 0,
+      "patchSize": 31,
+      "fastThreshold": 20,
+      "scoreType": "ORB::HARRIS_SCORE"
+    },
+    "grayscale": "BGR decoded from image0 -> cv2.cvtColor(..., cv2.COLOR_BGR2GRAY)",
+    "mask": null,
+    "resized": false
+  },
+  "software": {
+    "python": "3.12.14",
+    "opencv": "4.11.0",
+    "numpy": "2.2.6",
+    "rosbags": "0.11.11",
+    "matplotlib": "3.11.2",
+    "pillow": "13.0.0",
+    "operating_system": "Windows-11-10.0.26100-SP0",
+    "machine": "AMD64"
+  },
+  "notes": {
+    "original_resolution_preserved": true,
+    "frame_png_compression": "lossless PNG, compression level 3",
+    "descriptor_row_traceability": "row N of descriptors_<label> belongs to row N of xy_<label> and to frame_<label>"
+  }
+}

@@ -1,0 +1,4 @@
+.venv/
+project1_camera_loop.bag
+__pycache__/
+*.pyc

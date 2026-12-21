@@ -1,0 +1,73 @@
+{
+  "adjustment": "nearest-neighbour tie policy",
+  "pilot_rule": "np.argsort(..., kind='quicksort')[0], unstable w.r.t. equal distances",
+  "final_rule": "np.argmin, first occurrence = smaller feature index for equal minimum distances",
+  "reason": "The task book requires equal distances to choose the smaller feature number. The initial quicksort-based pilot did not guarantee this rule; argmin does. Pilot rows were not used in the submitted CSV files.",
+  "pairs": {
+    "A-B": {
+      "candidate_count": 996,
+      "distance_tie_rows_A_to_second": 58,
+      "distance_tie_cols_second_to_A": 48,
+      "pilot": {
+        "retained_count": 525,
+        "retention_rate": 0.5271084337349398,
+        "median_displacement_px": 7.476501405799168
+      },
+      "final": {
+        "retained_count": 526,
+        "retention_rate": 0.5281124497991968,
+        "median_displacement_px": 7.53295976884082
+      },
+      "retained_count_delta_final_minus_pilot": 1,
+      "forward_nearest_index_differences": 27,
+      "reverse_nearest_index_differences": 24,
+      "retained_status_changed_rows": 19,
+      "retained_status_added_by_fix": 10,
+      "retained_status_removed_by_fix": 9,
+      "first_tie_example": {
+        "direction": "A->B",
+        "query_idx": 32,
+        "min_distance": 15,
+        "all_minimizing_indices": [
+          130,
+          292,
+          404
+        ],
+        "pilot_pick": 404,
+        "final_pick": 130
+      }
+    },
+    "A-C": {
+      "candidate_count": 996,
+      "distance_tie_rows_A_to_second": 65,
+      "distance_tie_cols_second_to_A": 66,
+      "pilot": {
+        "retained_count": 430,
+        "retention_rate": 0.43172690763052207,
+        "median_displacement_px": 14.079724924356718
+      },
+      "final": {
+        "retained_count": 427,
+        "retention_rate": 0.428714859437751,
+        "median_displacement_px": 14.24540600507095
+      },
+      "retained_count_delta_final_minus_pilot": -3,
+      "forward_nearest_index_differences": 38,
+      "reverse_nearest_index_differences": 35,
+      "retained_status_changed_rows": 13,
+      "retained_status_added_by_fix": 5,
+      "retained_status_removed_by_fix": 8,
+      "first_tie_example": {
+        "direction": "A->C",
+        "query_idx": 19,
+        "min_distance": 16,
+        "all_minimizing_indices": [
+          424,
+          580
+        ],
+        "pilot_pick": 580,
+        "final_pick": 424
+      }
+    }
+  }
+}

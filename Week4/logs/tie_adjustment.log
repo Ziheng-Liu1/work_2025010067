@@ -1,0 +1,9 @@
+2026-12-21 09:47:06 | INFO    | Nearest-neighbour tie-policy audit (pilot vs final) started
+2026-12-21 09:47:06 | INFO    | A-B: pilot retained=525 (52.710843%), final retained=526 (52.811245%), delta=+1; forward ids changed=27, reverse ids changed=24, retain flags changed=19 (+10/-9)
+2026-12-21 09:47:06 | INFO    | A-B: tie rows=58, tie cols=48; pilot median=7.476501 px, final median=7.532960 px
+2026-12-21 09:47:06 | INFO    | A-B first tie example: {'direction': 'A->B', 'query_idx': 32, 'min_distance': 15, 'all_minimizing_indices': [130, 292, 404], 'pilot_pick': 404, 'final_pick': 130}
+2026-12-21 09:47:06 | INFO    | A-C: pilot retained=430 (43.172691%), final retained=427 (42.871486%), delta=-3; forward ids changed=38, reverse ids changed=35, retain flags changed=13 (+5/-8)
+2026-12-21 09:47:06 | INFO    | A-C: tie rows=65, tie cols=66; pilot median=14.079725 px, final median=14.245406 px
+2026-12-21 09:47:06 | INFO    | A-C first tie example: {'direction': 'A->C', 'query_idx': 19, 'min_distance': 16, 'all_minimizing_indices': [424, 580], 'pilot_pick': 580, 'final_pick': 424}
+2026-12-21 09:47:06 | INFO    | wrote logs/tie_adjustment.json
+2026-12-21 09:47:06 | INFO    | Tie-policy audit finished in 0.17 s

@@ -1,0 +1,12 @@
+2026-12-21 09:47:05 | INFO    | Task 3 started
+2026-12-21 09:47:05 | INFO    | A-C candidate_count=996 retained=427 excluded=569 retention=42.871486%
+2026-12-21 09:47:05 | INFO    | A-C exact distance ties: forward rows=65, reverse cols=66
+2026-12-21 09:47:05 | INFO    | A-C retained Hamming: median=32.0 p05=10.0 p95=65.0 max=84.0
+2026-12-21 09:47:05 | INFO    | A-C retained displacement px: median=14.245406 p05=0.000000 p25=2.505457 p75=48.870370 p95=196.518072 max=612.394756
+2026-12-21 09:47:05 | INFO    | wrote matches\match_pairs.csv with 427 retained rows
+2026-12-21 09:47:05 | INFO    | wrote imgs/matches_ac.png
+2026-12-21 09:47:05 | INFO    | wrote imgs/displacement_distribution.png
+2026-12-21 09:47:05 | INFO    | wrote matches/ac_summary.json and matches/comparison.json
+2026-12-21 09:47:05 | INFO    | comparison table: [{"pair": "A-B", "frame_gap": 12, "timestamp_delta_seconds": 0.971746699, "candidates": 996, "retained": 526, "excluded": 470, "retention_rate": 0.5281124497991968, "retention_percent": 52.81124497991968, "median_displacement_px": 7.53295976884082, "p25_displacement_px": 3.5915323831330097, "p75_displacement_px": 14.866068747318506, "p95_displacement_px": 38.723657067215306, "median_retained_hamming": 27.0}, {"pair": "A-C", "frame_gap": 37, "timestamp_delta_seconds": 2.990995241, "candidates": 996, "retained": 427, "excluded": 569, "retention_rate": 0.428714859437751, "retention_percent": 42.8714859437751, "median_displacement_px": 14.24540600507095, "p25_displacement_px": 2.5054570436511856, "p75_displacement_px": 48.870369960056045, "p95_displacement_px": 196.51807239724482, "median_retained_hamming": 32.0}]
+2026-12-21 09:47:05 | INFO    | preferred first pair: A-B; A-B: shorter temporal gap, higher retention and smaller median displacement (52.811% vs 42.871%; 7.533 px vs 14.245 px). The shorter-gap pair is the safer first correspondence set to inspect/geometrically verify.
+2026-12-21 09:47:05 | INFO    | Task 3 finished in 0.69 s

@@ -1,0 +1,20 @@
+2026-12-21 09:47:06 | INFO    | Readback verification started
+2026-12-21 09:47:06 | INFO    | manifest checks passed: A/B/C row counts=[996, 984, 954]; bag images=1248, camera_info=1249, paired=1248, extra_info=1
+2026-12-21 09:47:06 | INFO    | tie-policy test passed: forward nearest indices [1, 2, 0], reverse nearest indices [1, 0, 1]; both lower-index for tied minima
+2026-12-21 09:47:06 | INFO    | missing-calibration test passed: image0 frame 162 (stamp 1797413041316726882 ns) has no camera_info with the exact same header.stamp
+2026-12-21 09:47:06 | INFO    | A-B readback: rows=526/996 (52.811% retained); header OK; all rows match NPZ and independent Hamming
+2026-12-21 09:47:06 | INFO    | A-B first CSV row: {'image_a': 'frames/000162.png', 'image_b': 'frames/000174.png', 'idx_a': '4', 'idx_b': '70', 'u_a': '63.000000', 'v_a': '160.000000', 'u_b': '47.000000', 'v_b': '143.000000', 'hamming': '19'}
+2026-12-21 09:47:06 | INFO    | A-B independent check: A_4 nearest B=70 (distance 19), B_70 nearest A=4; CSV says idx_b=70 hamming=19
+2026-12-21 09:47:06 | INFO    | A-B original-PNG pixels: A idx 4 (col=63.000,row=160.000) BGR [167, 167, 167], B idx 70 (col=47.000,row=143.000) BGR [177, 179, 179]
+2026-12-21 09:47:06 | INFO    | A-B A descriptor[4]=12706da902c259013465d7a393078278769dbf900f986554c2a1bac12582a472
+2026-12-21 09:47:06 | INFO    | A-B B descriptor[70]=12306e2902c219013565c7a793178258769ded900f98e544c2a1bad12d802472
+2026-12-21 09:47:06 | INFO    | A-C readback: rows=427/996 (42.871% retained); header OK; all rows match NPZ and independent Hamming
+2026-12-21 09:47:06 | INFO    | A-C first CSV row: {'image_a': 'frames/000162.png', 'image_b': 'frames/000199.png', 'idx_a': '0', 'idx_b': '473', 'u_a': '338.000000', 'v_a': '331.000000', 'u_b': '339.840027', 'v_b': '322.559998', 'hamming': '53'}
+2026-12-21 09:47:06 | INFO    | A-C independent check: A_0 nearest C=473 (distance 53), C_473 nearest A=0; CSV says idx_b=473 hamming=53
+2026-12-21 09:47:06 | INFO    | A-C original-PNG pixels: A idx 0 (col=338.000,row=331.000) BGR [18, 19, 17], B idx 473 (col=339.840,row=322.560) BGR [46, 49, 53]
+2026-12-21 09:47:06 | INFO    | A-C A descriptor[0]=58299eb58be83447a2b50ea1afb343daa32fe91004498200cae57723a2642f4b
+2026-12-21 09:47:06 | INFO    | A-C B descriptor[473]=5a3b9eb4aa80bc07a8818aebadaa415aa637e991144b8240d8e7feeb8460af8b
+2026-12-21 09:47:06 | INFO    | kept example A_50 <-> B_92 independent Hamming=27
+2026-12-21 09:47:06 | INFO    | rejected example A_305 <-> B_273 independent Hamming=7
+2026-12-21 09:47:06 | INFO    | wrote logs/readback_evidence.json
+2026-12-21 09:47:06 | INFO    | Readback verification finished in 0.04 s

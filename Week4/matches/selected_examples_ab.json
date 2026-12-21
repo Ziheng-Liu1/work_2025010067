@@ -1,0 +1,37 @@
+{
+  "selection_rule": "within-frame 64x64 windows; kept row closest to retained Hamming median; removed row with minimum forward Hamming",
+  "kept": {
+    "idx_a_forward": 50,
+    "idx_b_candidate": 92,
+    "idx_a_reverse": 50,
+    "is_mutual": true,
+    "u_a": 346.0,
+    "v_a": 293.0,
+    "u_b": 347.0,
+    "v_b": 290.0,
+    "u_a_reverse": 346.0,
+    "v_a_reverse": 293.0,
+    "hamming_forward": 27,
+    "hamming_reverse": 27,
+    "hamming_second_best_a_to_b": 51,
+    "selection_note": "kept; retained Hamming median 27.000; picked the retained in-frame row nearest that median",
+    "texture_window_radius_px": 32
+  },
+  "rejected": {
+    "idx_a_forward": 305,
+    "idx_b_candidate": 273,
+    "idx_a_reverse": 327,
+    "is_mutual": false,
+    "u_a": 327.6000061035156,
+    "v_a": 162.0,
+    "u_b": 328.8000183105469,
+    "v_b": 156.0,
+    "u_a_reverse": 331.20001220703125,
+    "v_a_reverse": 172.8000030517578,
+    "hamming_forward": 7,
+    "hamming_reverse": 6,
+    "hamming_second_best_a_to_b": 8,
+    "selection_note": "removed; kept the rejected in-frame row with the smallest forward Hamming distance (most appearance-similar false candidate)",
+    "texture_window_radius_px": 32
+  }
+}

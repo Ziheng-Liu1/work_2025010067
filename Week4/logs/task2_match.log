@@ -1,0 +1,13 @@
+2026-12-21 09:47:04 | INFO    | Task 2 started
+2026-12-21 09:47:04 | INFO    | A descriptors (996, 32); B descriptors (984, 32)
+2026-12-21 09:47:04 | INFO    | A-B candidate_count=996 retained=526 excluded=470 retention=52.811245%
+2026-12-21 09:47:04 | INFO    | A-B exact distance ties: forward rows=58 (A has >1 nearest B), reverse cols=48 (B has >1 nearest A); np.argmin resolves both to the first/smaller index
+2026-12-21 09:47:04 | INFO    | A-B retained Hamming: median=27.0 p05=9.0 p95=57.8 max=77.0
+2026-12-21 09:47:04 | INFO    | A-B retained displacement px: median=7.532960 p05=2.236068 p25=3.591532 p75=14.866069 p95=38.723657 max=568.969646
+2026-12-21 09:47:04 | INFO    | wrote matches\match_pairs_ab.csv with 526 retained rows
+2026-12-21 09:47:04 | INFO    | wrote imgs/matches_ab_before.png and imgs/matches_ab_after.png
+2026-12-21 09:47:04 | INFO    | kept example: A_50 -> B_92 -> A_50 (reverse), Hamming 27; selection=kept; retained Hamming median 27.000; picked the retained in-frame row nearest that median
+2026-12-21 09:47:04 | INFO    | rejected example: A_305 -> B_273 -> A_327 (reverse), Hamming 7 (reverse 6); selection=removed; kept the rejected in-frame row with the smallest forward Hamming distance (most appearance-similar false candidate)
+2026-12-21 09:47:04 | INFO    | wrote imgs/texture_examples.png
+2026-12-21 09:47:04 | INFO    | wrote matches/ab_summary.json and matches/ab_candidates.npz
+2026-12-21 09:47:04 | INFO    | Task 2 finished in 0.76 s

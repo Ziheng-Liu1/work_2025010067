@@ -1,0 +1,103 @@
+Run started 2026-12-21 09:47:01
+Python: D:\DP 工作分区\week4\.venv\Scripts\python.exe
+Project root: D:\DP 工作分区\week4
+
+=== RUN task1_extract.py ===
+2026-12-21 09:47:01 | INFO    | Task 1 started; project root: D:\DP 工作分区\week4
+2026-12-21 09:47:01 | INFO    | bag size: 608548031 bytes (expected 608548031)
+2026-12-21 09:47:01 | INFO    | bag SHA-256: 800e211820b4312325470c9653a8589960d1f41782dc99062a236a093c36ea1f
+2026-12-21 09:47:01 | INFO    | expected SHA-256: 800e211820b4312325470c9653a8589960d1f41782dc99062a236a093c36ea1f
+2026-12-21 09:47:01 | INFO    | bag identity check passed
+2026-12-21 09:47:01 | INFO    | bag topics: /ascamera_hp60c_ln_1/rgb/camera_info [sensor_msgs/msg/CameraInfo] x1249, /ascamera_hp60c_ln_1/rgb/image0 [sensor_msgs/msg/Image] x1248
+2026-12-21 09:47:02 | INFO    | camera_info messages: 1249
+2026-12-21 09:47:02 | INFO    | camera_info calibration fields are identical for all 1249 messages
+2026-12-21 09:47:02 | INFO    | frame A (index 162): stamp 1797413041316726882 ns, 640x480 bgr8, step 1920, frame_id color0, keypoints x996, descriptors (996, 32)
+2026-12-21 09:47:02 | INFO    | frame A K=[573.6620483398438, 0.0, 326.9280090332031, 0.0, 573.2322998046875, 239.8734588623047, 0.0, 0.0, 1.0]
+2026-12-21 09:47:02 | INFO    | frame A D=[0.0, 0.0, 0.0, 0.0, 0.0] model=plumb_bob
+2026-12-21 09:47:02 | INFO    | frame B (index 174): stamp 1797413042288473581 ns, 640x480 bgr8, step 1920, frame_id color0, keypoints x984, descriptors (984, 32)
+2026-12-21 09:47:02 | INFO    | frame B K=[573.6620483398438, 0.0, 326.9280090332031, 0.0, 573.2322998046875, 239.8734588623047, 0.0, 0.0, 1.0]
+2026-12-21 09:47:02 | INFO    | frame B D=[0.0, 0.0, 0.0, 0.0, 0.0] model=plumb_bob
+2026-12-21 09:47:02 | INFO    | frame C (index 199): stamp 1797413044307722123 ns, 640x480 bgr8, step 1920, frame_id color0, keypoints x954, descriptors (954, 32)
+2026-12-21 09:47:02 | INFO    | frame C K=[573.6620483398438, 0.0, 326.9280090332031, 0.0, 573.2322998046875, 239.8734588623047, 0.0, 0.0, 1.0]
+2026-12-21 09:47:02 | INFO    | frame C D=[0.0, 0.0, 0.0, 0.0, 0.0] model=plumb_bob
+2026-12-21 09:47:03 | INFO    | pairing: images=1248, camera_info=1249, matched_images=1248, extra_camera_info=1
+2026-12-21 09:47:03 | INFO    | extra camera_info: order=1248 stamp=1797413128897752394 ns bag_time=1797413128900530417 ns (after_last_image); recorded then ignored, never used for positional pairing
+2026-12-21 09:47:03 | INFO    | extra-info handling rule: every image0 requires one camera_info with the identical header.stamp; unmatched image -> CalibrationMissingError; unmatched camera_info -> log and ignore. Positional indices are never shifted.
+2026-12-21 09:47:03 | INFO    | A/B/C stamps: {"A": {"utc": "2026-12-16T09:24:01.316727+00:00", "asia_shanghai": "2026-12-16T17:24:01.316727+08:00"}, "B": {"utc": "2026-12-16T09:24:02.288474+00:00", "asia_shanghai": "2026-12-16T17:24:02.288474+08:00"}, "C": {"utc": "2026-12-16T09:24:04.307722+00:00", "asia_shanghai": "2026-12-16T17:24:04.307722+08:00"}}
+2026-12-21 09:47:03 | INFO    | saved features\orb_features.npz
+2026-12-21 09:47:03 | INFO    | wrote imgs/keypoints_A.png
+2026-12-21 09:47:03 | INFO    | wrote imgs/keypoints_B.png
+2026-12-21 09:47:03 | INFO    | wrote imgs/keypoints_C.png
+2026-12-21 09:47:03 | INFO    | example point: A idx 0, u=338.000000 v=331.000000, descriptor[0]=58299eb58be83447a2b50ea1afb343daa32fe91004498200cae57723a2642f4b
+2026-12-21 09:47:03 | INFO    | wrote frames.json, bag_audit.json, logs/environment.json, logs/environment.txt
+2026-12-21 09:47:03 | INFO    | feature images and NPZ reference the saved original PNGs and stored rows
+2026-12-21 09:47:03 | INFO    | Task 1 finished in 2.14 s
+=== END task1_extract.py (exit 0, 2.60 s) ===
+
+=== RUN task2_match.py ===
+2026-12-21 09:47:04 | INFO    | Task 2 started
+2026-12-21 09:47:04 | INFO    | A descriptors (996, 32); B descriptors (984, 32)
+2026-12-21 09:47:04 | INFO    | A-B candidate_count=996 retained=526 excluded=470 retention=52.811245%
+2026-12-21 09:47:04 | INFO    | A-B exact distance ties: forward rows=58 (A has >1 nearest B), reverse cols=48 (B has >1 nearest A); np.argmin resolves both to the first/smaller index
+2026-12-21 09:47:04 | INFO    | A-B retained Hamming: median=27.0 p05=9.0 p95=57.8 max=77.0
+2026-12-21 09:47:04 | INFO    | A-B retained displacement px: median=7.532960 p05=2.236068 p25=3.591532 p75=14.866069 p95=38.723657 max=568.969646
+2026-12-21 09:47:04 | INFO    | wrote matches\match_pairs_ab.csv with 526 retained rows
+2026-12-21 09:47:04 | INFO    | wrote imgs/matches_ab_before.png and imgs/matches_ab_after.png
+2026-12-21 09:47:04 | INFO    | kept example: A_50 -> B_92 -> A_50 (reverse), Hamming 27; selection=kept; retained Hamming median 27.000; picked the retained in-frame row nearest that median
+2026-12-21 09:47:04 | INFO    | rejected example: A_305 -> B_273 -> A_327 (reverse), Hamming 7 (reverse 6); selection=removed; kept the rejected in-frame row with the smallest forward Hamming distance (most appearance-similar false candidate)
+2026-12-21 09:47:04 | INFO    | wrote imgs/texture_examples.png
+2026-12-21 09:47:04 | INFO    | wrote matches/ab_summary.json and matches/ab_candidates.npz
+2026-12-21 09:47:04 | INFO    | Task 2 finished in 0.76 s
+=== END task2_match.py (exit 0, 1.18 s) ===
+
+=== RUN task3_compare.py ===
+2026-12-21 09:47:05 | INFO    | Task 3 started
+2026-12-21 09:47:05 | INFO    | A-C candidate_count=996 retained=427 excluded=569 retention=42.871486%
+2026-12-21 09:47:05 | INFO    | A-C exact distance ties: forward rows=65, reverse cols=66
+2026-12-21 09:47:05 | INFO    | A-C retained Hamming: median=32.0 p05=10.0 p95=65.0 max=84.0
+2026-12-21 09:47:05 | INFO    | A-C retained displacement px: median=14.245406 p05=0.000000 p25=2.505457 p75=48.870370 p95=196.518072 max=612.394756
+2026-12-21 09:47:05 | INFO    | wrote matches\match_pairs.csv with 427 retained rows
+2026-12-21 09:47:05 | INFO    | wrote imgs/matches_ac.png
+2026-12-21 09:47:05 | INFO    | wrote imgs/displacement_distribution.png
+2026-12-21 09:47:05 | INFO    | wrote matches/ac_summary.json and matches/comparison.json
+2026-12-21 09:47:05 | INFO    | comparison table: [{"pair": "A-B", "frame_gap": 12, "timestamp_delta_seconds": 0.971746699, "candidates": 996, "retained": 526, "excluded": 470, "retention_rate": 0.5281124497991968, "retention_percent": 52.81124497991968, "median_displacement_px": 7.53295976884082, "p25_displacement_px": 3.5915323831330097, "p75_displacement_px": 14.866068747318506, "p95_displacement_px": 38.723657067215306, "median_retained_hamming": 27.0}, {"pair": "A-C", "frame_gap": 37, "timestamp_delta_seconds": 2.990995241, "candidates": 996, "retained": 427, "excluded": 569, "retention_rate": 0.428714859437751, "retention_percent": 42.8714859437751, "median_displacement_px": 14.24540600507095, "p25_displacement_px": 2.5054570436511856, "p75_displacement_px": 48.870369960056045, "p95_displacement_px": 196.51807239724482, "median_retained_hamming": 32.0}]
+2026-12-21 09:47:05 | INFO    | preferred first pair: A-B; A-B: shorter temporal gap, higher retention and smaller median displacement (52.811% vs 42.871%; 7.533 px vs 14.245 px). The shorter-gap pair is the safer first correspondence set to inspect/geometrically verify.
+2026-12-21 09:47:05 | INFO    | Task 3 finished in 0.69 s
+=== END task3_compare.py (exit 0, 1.11 s) ===
+
+=== RUN pilot_tie_audit.py ===
+2026-12-21 09:47:06 | INFO    | Nearest-neighbour tie-policy audit (pilot vs final) started
+2026-12-21 09:47:06 | INFO    | A-B: pilot retained=525 (52.710843%), final retained=526 (52.811245%), delta=+1; forward ids changed=27, reverse ids changed=24, retain flags changed=19 (+10/-9)
+2026-12-21 09:47:06 | INFO    | A-B: tie rows=58, tie cols=48; pilot median=7.476501 px, final median=7.532960 px
+2026-12-21 09:47:06 | INFO    | A-B first tie example: {'direction': 'A->B', 'query_idx': 32, 'min_distance': 15, 'all_minimizing_indices': [130, 292, 404], 'pilot_pick': 404, 'final_pick': 130}
+2026-12-21 09:47:06 | INFO    | A-C: pilot retained=430 (43.172691%), final retained=427 (42.871486%), delta=-3; forward ids changed=38, reverse ids changed=35, retain flags changed=13 (+5/-8)
+2026-12-21 09:47:06 | INFO    | A-C: tie rows=65, tie cols=66; pilot median=14.079725 px, final median=14.245406 px
+2026-12-21 09:47:06 | INFO    | A-C first tie example: {'direction': 'A->C', 'query_idx': 19, 'min_distance': 16, 'all_minimizing_indices': [424, 580], 'pilot_pick': 580, 'final_pick': 424}
+2026-12-21 09:47:06 | INFO    | wrote logs/tie_adjustment.json
+2026-12-21 09:47:06 | INFO    | Tie-policy audit finished in 0.17 s
+=== END pilot_tie_audit.py (exit 0, 0.34 s) ===
+
+=== RUN verify_readback.py ===
+2026-12-21 09:47:06 | INFO    | Readback verification started
+2026-12-21 09:47:06 | INFO    | manifest checks passed: A/B/C row counts=[996, 984, 954]; bag images=1248, camera_info=1249, paired=1248, extra_info=1
+2026-12-21 09:47:06 | INFO    | tie-policy test passed: forward nearest indices [1, 2, 0], reverse nearest indices [1, 0, 1]; both lower-index for tied minima
+2026-12-21 09:47:06 | INFO    | missing-calibration test passed: image0 frame 162 (stamp 1797413041316726882 ns) has no camera_info with the exact same header.stamp
+2026-12-21 09:47:06 | INFO    | A-B readback: rows=526/996 (52.811% retained); header OK; all rows match NPZ and independent Hamming
+2026-12-21 09:47:06 | INFO    | A-B first CSV row: {'image_a': 'frames/000162.png', 'image_b': 'frames/000174.png', 'idx_a': '4', 'idx_b': '70', 'u_a': '63.000000', 'v_a': '160.000000', 'u_b': '47.000000', 'v_b': '143.000000', 'hamming': '19'}
+2026-12-21 09:47:06 | INFO    | A-B independent check: A_4 nearest B=70 (distance 19), B_70 nearest A=4; CSV says idx_b=70 hamming=19
+2026-12-21 09:47:06 | INFO    | A-B original-PNG pixels: A idx 4 (col=63.000,row=160.000) BGR [167, 167, 167], B idx 70 (col=47.000,row=143.000) BGR [177, 179, 179]
+2026-12-21 09:47:06 | INFO    | A-B A descriptor[4]=12706da902c259013465d7a393078278769dbf900f986554c2a1bac12582a472
+2026-12-21 09:47:06 | INFO    | A-B B descriptor[70]=12306e2902c219013565c7a793178258769ded900f98e544c2a1bad12d802472
+2026-12-21 09:47:06 | INFO    | A-C readback: rows=427/996 (42.871% retained); header OK; all rows match NPZ and independent Hamming
+2026-12-21 09:47:06 | INFO    | A-C first CSV row: {'image_a': 'frames/000162.png', 'image_b': 'frames/000199.png', 'idx_a': '0', 'idx_b': '473', 'u_a': '338.000000', 'v_a': '331.000000', 'u_b': '339.840027', 'v_b': '322.559998', 'hamming': '53'}
+2026-12-21 09:47:06 | INFO    | A-C independent check: A_0 nearest C=473 (distance 53), C_473 nearest A=0; CSV says idx_b=473 hamming=53
+2026-12-21 09:47:06 | INFO    | A-C original-PNG pixels: A idx 0 (col=338.000,row=331.000) BGR [18, 19, 17], B idx 473 (col=339.840,row=322.560) BGR [46, 49, 53]
+2026-12-21 09:47:06 | INFO    | A-C A descriptor[0]=58299eb58be83447a2b50ea1afb343daa32fe91004498200cae57723a2642f4b
+2026-12-21 09:47:06 | INFO    | A-C B descriptor[473]=5a3b9eb4aa80bc07a8818aebadaa415aa637e991144b8240d8e7feeb8460af8b
+2026-12-21 09:47:06 | INFO    | kept example A_50 <-> B_92 independent Hamming=27
+2026-12-21 09:47:06 | INFO    | rejected example A_305 <-> B_273 independent Hamming=7
+2026-12-21 09:47:06 | INFO    | wrote logs/readback_evidence.json
+2026-12-21 09:47:06 | INFO    | Readback verification finished in 0.04 s
+=== END verify_readback.py (exit 0, 0.20 s) ===
+
+Run finished 2026-12-21 09:47:06

@@ -1,0 +1,194 @@
+{
+  "generated_at": "2026-12-21 09:47:06",
+  "samples": [
+    {
+      "pair": "A-B",
+      "csv_row": {
+        "image_a": "frames/000162.png",
+        "image_b": "frames/000174.png",
+        "idx_a": "4",
+        "idx_b": "70",
+        "u_a": "63.000000",
+        "v_a": "160.000000",
+        "u_b": "47.000000",
+        "v_b": "143.000000",
+        "hamming": "19"
+      },
+      "row_count": 526,
+      "candidate_count": 996,
+      "retained_rate": 0.5281124497991968,
+      "csv_header": "image_a,image_b,idx_a,idx_b,u_a,v_a,u_b,v_b,hamming",
+      "coordinate_a_npz": [
+        63.0,
+        160.0
+      ],
+      "coordinate_b_npz": [
+        47.0,
+        143.0
+      ],
+      "pixel_a_bgr": [
+        167,
+        167,
+        167
+      ],
+      "pixel_a_row_col": [
+        160,
+        63
+      ],
+      "pixel_b_bgr": [
+        177,
+        179,
+        179
+      ],
+      "pixel_b_row_col": [
+        143,
+        47
+      ],
+      "descriptor_a_hex": "12706da902c259013465d7a393078278769dbf900f986554c2a1bac12582a472",
+      "descriptor_b_hex": "12306e2902c219013565c7a793178258769ded900f98e544c2a1bad12d802472",
+      "independent_hamming_from_integers": 19,
+      "csv_hamming": 19,
+      "independent_forward_nearest_idx": 70,
+      "independent_forward_nearest_distance": 19,
+      "independent_reverse_nearest_idx": 4,
+      "independent_reverse_nearest_distance": 19,
+      "all_rows_checked": 526,
+      "all_rows_coordinates_match_npz": true,
+      "all_rows_hamming_match_independent_popcount": true,
+      "all_rows_mutual": true
+    },
+    {
+      "pair": "A-C",
+      "csv_row": {
+        "image_a": "frames/000162.png",
+        "image_b": "frames/000199.png",
+        "idx_a": "0",
+        "idx_b": "473",
+        "u_a": "338.000000",
+        "v_a": "331.000000",
+        "u_b": "339.840027",
+        "v_b": "322.559998",
+        "hamming": "53"
+      },
+      "row_count": 427,
+      "candidate_count": 996,
+      "retained_rate": 0.428714859437751,
+      "csv_header": "image_a,image_b,idx_a,idx_b,u_a,v_a,u_b,v_b,hamming",
+      "coordinate_a_npz": [
+        338.0,
+        331.0
+      ],
+      "coordinate_b_npz": [
+        339.84002685546875,
+        322.55999755859375
+      ],
+      "pixel_a_bgr": [
+        18,
+        19,
+        17
+      ],
+      "pixel_a_row_col": [
+        331,
+        338
+      ],
+      "pixel_b_bgr": [
+        46,
+        49,
+        53
+      ],
+      "pixel_b_row_col": [
+        323,
+        340
+      ],
+      "descriptor_a_hex": "58299eb58be83447a2b50ea1afb343daa32fe91004498200cae57723a2642f4b",
+      "descriptor_b_hex": "5a3b9eb4aa80bc07a8818aebadaa415aa637e991144b8240d8e7feeb8460af8b",
+      "independent_hamming_from_integers": 53,
+      "csv_hamming": 53,
+      "independent_forward_nearest_idx": 473,
+      "independent_forward_nearest_distance": 53,
+      "independent_reverse_nearest_idx": 0,
+      "independent_reverse_nearest_distance": 53,
+      "all_rows_checked": 427,
+      "all_rows_coordinates_match_npz": true,
+      "all_rows_hamming_match_independent_popcount": true,
+      "all_rows_mutual": true
+    }
+  ],
+  "selected_examples": {
+    "selection_rule": "within-frame 64x64 windows; kept row closest to retained Hamming median; removed row with minimum forward Hamming",
+    "kept": {
+      "idx_a_forward": 50,
+      "idx_b_candidate": 92,
+      "idx_a_reverse": 50,
+      "is_mutual": true,
+      "u_a": 346.0,
+      "v_a": 293.0,
+      "u_b": 347.0,
+      "v_b": 290.0,
+      "u_a_reverse": 346.0,
+      "v_a_reverse": 293.0,
+      "hamming_forward": 27,
+      "hamming_reverse": 27,
+      "hamming_second_best_a_to_b": 51,
+      "selection_note": "kept; retained Hamming median 27.000; picked the retained in-frame row nearest that median",
+      "texture_window_radius_px": 32,
+      "independent_hamming": 27
+    },
+    "rejected": {
+      "idx_a_forward": 305,
+      "idx_b_candidate": 273,
+      "idx_a_reverse": 327,
+      "is_mutual": false,
+      "u_a": 327.6000061035156,
+      "v_a": 162.0,
+      "u_b": 328.8000183105469,
+      "v_b": 156.0,
+      "u_a_reverse": 331.20001220703125,
+      "v_a_reverse": 172.8000030517578,
+      "hamming_forward": 7,
+      "hamming_reverse": 6,
+      "hamming_second_best_a_to_b": 8,
+      "selection_note": "removed; kept the rejected in-frame row with the smallest forward Hamming distance (most appearance-similar false candidate)",
+      "texture_window_radius_px": 32,
+      "independent_hamming": 7
+    }
+  },
+  "missing_calibration_error": "image0 frame 162 (stamp 1797413041316726882 ns) has no camera_info with the exact same header.stamp",
+  "tie_policy_test": {
+    "matrix": [
+      [
+        5,
+        3,
+        3
+      ],
+      [
+        4,
+        4,
+        1
+      ],
+      [
+        9,
+        9,
+        9
+      ]
+    ],
+    "forward_indices": [
+      1,
+      2,
+      0
+    ],
+    "reverse_indices": [
+      1,
+      0,
+      1
+    ]
+  },
+  "checks": {
+    "all_csv_headers_exact": true,
+    "all_retained_rows_read_back": true,
+    "all_hamming_distances_match_independent_bitcount": true,
+    "all_retained_rows_are_mutual_in_candidate_dumps": true,
+    "frames_manifest_fields_present": true,
+    "missing_calibration_raises_explicit_error": true
+  }
+}
